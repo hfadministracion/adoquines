@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adoquines del Valle</title>
+<meta name="theme-color" content="#A3161A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Adoquines">
+<style>
+  html, body { margin:0; height:100%; background:#A3161A; overflow:hidden; }
+  iframe { border:0; width:100%; height:100%; display:block; background:#E6E8EB; }
+  #sinRed { display:none; position:fixed; inset:0; color:#fff; font-family:system-ui,sans-serif;
+    text-align:center; padding:40px 24px; box-sizing:border-box; flex-direction:column; justify-content:center; gap:12px; }
+  #sinRed b { font-size:20px; }
+</style>
+</head>
+<body>
+<!--  ⚠️ PEGÁ ACÁ EL LINK DE LA APLICACIÓN WEB (el que termina en /exec)  -->
+<iframe id="app" title="Formulario Adoquines del Valle"
+  src="https://script.google.com/macros/s/AKfycbxizxfiQgi71YmhzHaPW3fQwDTw2HTDM5VRgMAATKI46es4WdFsXI18pHw1d2KV_0NKEQ/exec"
+  allow="camera; clipboard-write"></iframe>
+
+<div id="sinRed"><b>Sin conexión</b><span>Conectate a internet o a datos para cargar movimientos.</span></div>
+
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  function revisar() {
+    const off = !navigator.onLine;
+    document.getElementById('sinRed').style.display = off ? 'flex' : 'none';
+    document.getElementById('app').style.display = off ? 'none' : 'block';
+  }
+  addEventListener('online', () => { revisar(); document.getElementById('app').src += ''; });
+  addEventListener('offline', revisar);
+  revisar();
+</script>
+</body>
+</html>
