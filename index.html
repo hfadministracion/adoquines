@@ -19,21 +19,26 @@
 </style>
 </head>
 <body>
-<!--  ⚠️ PEGÁ ACÁ EL LINK DE LA APLICACIÓN WEB (el que termina en /exec)  -->
+<!-- Link de la aplicación web de Apps Script -->
 <iframe id="app" title="Formulario Adoquines del Valle"
   src="https://script.google.com/macros/s/AKfycbxizxfiQgi71YmhzHaPW3fQwDTw2HTDM5VRgMAATKI46es4WdFsXI18pHw1d2KV_0NKEQ/exec"
   allow="camera; clipboard-write"></iframe>
 
-<div id="sinRed"><b>Sin conexión</b><span>Conectate a internet o a datos para cargar movimientos.</span></div>
+<div id="sinRed"><b>Sin conexión</b><span>Abrí la app con señal al menos una vez. Después, si se corta la señal, igual podés cargar: se guarda en el celular y se envía sola.</span></div>
 
 <script>
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  // Si se abre sin señal, avisa. Si la app ya estaba abierta y se corta la señal,
+  // NO se tapa: el formulario guarda las cargas en el celular y las manda después.
+  const app = document.getElementById('app'), sinRed = document.getElementById('sinRed');
+  let cargo = false;
+  app.addEventListener('load', () => { cargo = true; });
   function revisar() {
-    const off = !navigator.onLine;
-    document.getElementById('sinRed').style.display = off ? 'flex' : 'none';
-    document.getElementById('app').style.display = off ? 'none' : 'block';
+    const tapar = !navigator.onLine && !cargo;
+    sinRed.style.display = tapar ? 'flex' : 'none';
+    app.style.display = tapar ? 'none' : 'block';
   }
-  addEventListener('online', () => { revisar(); document.getElementById('app').src += ''; });
+  addEventListener('online', () => { if (!cargo) app.src = app.src; revisar(); });
   addEventListener('offline', revisar);
   revisar();
 </script>

@@ -1,7 +1,7 @@
 // Habilita que el celular ofrezca "Instalar app".
 // Guarda la pantalla de inicio para que abra rápido; la carga de datos
 // siempre va por internet a la planilla.
-const CACHE = 'adv-v1';
+const CACHE = 'adv-v2';
 const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
